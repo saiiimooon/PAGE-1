@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>01 Lo-fi — USTP Study-Room Wireframe</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, Helvetica, sans-serif; }
+    body { background: #e5e5e5; color: #111; display: flex; flex-direction: column; align-items: center; padding: 20px 16px; min-height: 100vh; }
+
+    .controls { max-width: 390px; width: 100%; margin-bottom: 12px; display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+    .controls a { font-size: 12px; font-weight: bold; text-decoration: none; color: #111; background: #fff; border: 1.5px solid #555; padding: 5px 10px; border-radius: 4px; }
+    .controls a:hover { background: #333; color: #fff; }
+
+    .phone { width: 390px; min-height: 750px; background: #fff; border: 3px solid #222; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; }
+    header { background: #d4d4d4; color: #111; padding: 18px 16px 14px; border-bottom: 2px solid #444; }
+    header h1 { font-size: 19px; }
+    header p { font-size: 12px; color: #333; margin-top: 3px; }
+
+    .screen { display: none; padding: 16px; flex: 1; flex-direction: column; gap: 14px; }
+    .screen:target { display: flex; }
+    body:not(:has(.screen:target)) #s1 { display: flex; }
+
+    h2 { font-size: 17px; border-bottom: 1px solid #999; padding-bottom: 6px; }
+    .group { display: flex; flex-direction: column; gap: 5px; }
+    label { font-size: 13px; font-weight: bold; }
+    input, select { padding: 10px; font-size: 14px; border: 1.5px solid #444; border-radius: 4px; background: #fafafa; color: #111; }
+
+    .card { border: 1.5px dashed #555; border-radius: 6px; padding: 12px; background: #f5f5f5; display: flex; flex-direction: column; gap: 8px; }
+    .row-between { display: flex; justify-content: space-between; align-items: center; }
+    .tag { font-size: 11px; font-weight: bold; padding: 3px 7px; border: 1px solid #444; background: #e5e5e5; }
+    .meta { font-size: 13px; color: #333; }
+
+    .box-msg { padding: 10px; border: 2px solid #333; background: #efefef; font-size: 13px; line-height: 1.4; }
+    .note { font-size: 11px; color: #333; background: #eaeaea; border-left: 3px solid #333; padding: 6px 8px; }
+
+    .btn { display: block; text-align: center; text-decoration: none; font-size: 14px; font-weight: bold; padding: 11px 14px; border-radius: 4px; background: #333; color: #fff; border: 1.5px solid #222; }
+    .btn.alt { background: #fff; color: #111; border: 1.5px dashed #444; }
+    .btn-row { display: flex; gap: 8px; }
+    .btn-row .btn { flex: 1; }
+
+    nav { display: flex; border-top: 2px solid #444; background: #e5e5e5; }
+    nav a { flex: 1; text-align: center; padding: 12px 8px; text-decoration: none; font-size: 13px; font-weight: bold; color: #111; border-right: 1px solid #888; }
+    nav a:last-child { border-right: none; }
+  </style>
+</head>
+<body>
+
+  <div class="controls">
+    <a href="#s1">S1: T1 Start</a>
+    <a href="#s2-empty">S2: Empty</a>
+    <a href="#s3-err">S3: Error</a>
+    <a href="#s5">S5: T2 Start</a>
+  </div>
+
+  <div class="phone">
+    <header>
+      <h1>[LOGO] USTP Library Rooms</h1>
+      <p>Lo-fi Wireframe · Study-Room Booking</p>
+    </header>
+
+    <!-- S1 -->
+    <section id="s1" class="screen">
+      <h2>S1 – Find a Study Room</h2>
+      <div class="group">
+        <label>Date</label>
+        <input type="date" value="2026-11-28" />
+      </div>
+      <div class="group">
+        <label>Start Time (2-hour slot)</label>
+        <select>
+          <option>1:00 PM – 3:00 PM</option>
+          <option selected>3:00 PM – 5:00 PM</option>
+          <option>5:00 PM – 7:00 PM</option>
+        </select>
+      </div>
+      <div class="group">
+        <label>Group Size</label>
+        <select>
+          <option>2–3 students</option>
+          <option selected>4–6 students</option>
+          <option>7–10 students</option>
+        </select>
+      </div>
+      <a href="#s2" class="btn">Search Available Rooms</a>
+      <a href="#s2-empty" class="btn alt">Test Empty State</a>
+      <div class="note">Annotation: Tap Search → S2 (800ms loading).</div>
+    </section>
+
+    <!-- S2 -->
+    <section id="s2" class="screen">
+      <h2>S2 – Available Rooms (3:00 PM)</h2>
+      <div class="card">
+        <div class="row-between">
+          <strong>Room 204 · 2nd Floor</strong>
+          <span class="tag">Up to 6 pax</span>
+        </div>
+        <p class="meta">[Icon] Whiteboard, AC, 4 outlets</p>
+        <a href="#s3" class="btn">Select Room 204</a>
+      </div>
+      <div class="card">
+        <div class="row-between">
+          <strong>Room 301 · 3rd Floor</strong>
+          <span class="tag">Up to 8 pax</span>
+        </div>
+        <p class="meta">[Icon] Smart TV, Quiet Zone</p>
+        <a href="#s3" class="btn">Select Room 301</a>
+      </div>
+      <a href="#s1" class="btn alt">Back to Search</a>
+      <div class="note">Annotation: Select Room → S3; Back → S1.</div>
+    </section>
+
+    <!-- S2 Empty -->
+    <section id="s2-empty" class="screen">
+      <h2>S2 – No Rooms Available (Empty)</h2>
+      <div class="card">
+        <p class="meta">All rooms for 4–6 students are booked at 3:00 PM.</p>
+        <p class="meta">Next open slot: 5:00 PM – 7:00 PM (Room 204).</p>
+      </div>
+      <a href="#s2" class="btn">Switch to 5:00 PM Slot</a>
+      <a href="#s1" class="btn alt">Change Filters</a>
+      <div class="note">Annotation: Quick-switch loads 5:00 PM room list.</div>
+    </section>
+
+    <!-- S3 -->
+    <section id="s3" class="screen">
+      <h2>S3 – Confirm Your Booking</h2>
+      <div class="card">
+        <div class="row-between">
+          <strong>Room 204 · 2nd Floor</strong>
+          <span class="tag">4–6 pax</span>
+        </div>
+        <p class="meta">Date: Nov 28, 2026</p>
+        <p class="meta">Time: 3:00 PM – 5:00 PM</p>
+        <p class="meta">Student ID: 2025301482</p>
+      </div>
+      <a href="#s4" class="btn">Confirm Booking</a>
+      <a href="#s3-err" class="btn alt">Test Conflict Error</a>
+      <a href="#s2" class="btn alt">Back</a>
+      <div class="note">Annotation: Confirm → S4; Conflict → S3 Error.</div>
+    </section>
+
+    <!-- S3 Error -->
+    <section id="s3-err" class="screen">
+      <h2>S3 – Booking Conflict (Error)</h2>
+      <div class="box-msg">
+        <strong>[!] Room 204 was just booked.</strong><br />
+        Try 5:00 PM or select another available room.
+      </div>
+      <a href="#s2" class="btn">Choose Another Room</a>
+      <a href="#s1" class="btn alt">Change Time</a>
+      <div class="note">Annotation: Recovery links return to S2 or S1.</div>
+    </section>
+
+    <!-- S4 -->
+    <section id="s4" class="screen">
+      <h2>S4 – Reservation Confirmed</h2>
+      <div class="box-msg">
+        <strong>[✓] Booking #USTP-842 Confirmed</strong><br />
+        Room 204 · Tomorrow, 3:00 PM – 5:00 PM
+      </div>
+      <div class="card">
+        <p class="meta">Check in at library desk within 15 minutes.</p>
+      </div>
+      <a href="#s5" class="btn">View My Bookings</a>
+      <a href="#s1" class="btn alt">Done</a>
+      <div class="note">Annotation: View My Bookings → S5 (T2 flow).</div>
+    </section>
+
+    <!-- S5 -->
+    <section id="s5" class="screen">
+      <h2>S5 – My Active Bookings</h2>
+      <div class="card">
+        <div class="row-between">
+          <strong>Room 204 · #USTP-842</strong>
+          <span class="tag">Upcoming</span>
+        </div>
+        <p class="meta">Nov 28, 2026 · 3:00 PM – 5:00 PM</p>
+        <div class="btn-row">
+          <a href="#s6" class="btn">Extend</a>
+          <a href="#s6-cancel" class="btn alt">Cancel</a>
+        </div>
+      </div>
+      <a href="#s1" class="btn alt">Book Another Room</a>
+      <div class="note">Annotation: Extend → S6; Cancel → S6 Cancelled.</div>
+    </section>
+
+    <!-- S6 -->
+    <section id="s6" class="screen">
+      <h2>S6 – Extend Booking #USTP-842</h2>
+      <div class="card">
+        <p class="meta">Current slot: 3:00 PM – 5:00 PM</p>
+        <div class="group">
+          <label>Additional Time</label>
+          <select>
+            <option selected>+30 mins (until 5:30 PM)</option>
+            <option>+1 hour (until 6:00 PM)</option>
+          </select>
+        </div>
+      </div>
+      <a href="#s6-ext" class="btn">Confirm Extension</a>
+      <a href="#s5" class="btn alt">Cancel</a>
+      <div class="note">Annotation: Confirm → S6 Extended Success.</div>
+    </section>
+
+    <!-- S6 Extended -->
+    <section id="s6-ext" class="screen">
+      <h2>S6 – Booking Extended</h2>
+      <div class="box-msg">
+        <strong>[✓] Room 204 (#USTP-842)</strong> is now reserved until 5:30 PM.
+      </div>
+      <a href="#s5" class="btn">Back to My Bookings</a>
+    </section>
+
+    <!-- S6 Cancelled -->
+    <section id="s6-cancel" class="screen">
+      <h2>S6 – Booking Cancelled</h2>
+      <div class="box-msg">
+        <strong>[✓] Booking #USTP-842</strong> has been cancelled and Room 204 is released.
+      </div>
+      <a href="#s1" class="btn">Return to Home</a>
+    </section>
+
+    <nav>
+      <a href="#s1">Search Rooms</a>
+      <a href="#s5">My Bookings</a>
+    </nav>
+  </div>
+
+</body>
+</html>
